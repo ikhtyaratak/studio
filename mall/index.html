@@ -154,24 +154,36 @@ function openCart(){
           <div class="qty"><button data-m="${c.i}">−</button><span>${c.q}</span><button data-p="${c.i}">+</button></div></div>`).join('') +
         `</div>`;
     });
-    html += `<div class="tot"><span>الإجمالي</span><span>${fmt(total())}</span></div>
-      <form id="f">
+    html += `<div class="tot"><span>الإجمالي</span><span id="totv">${fmt(total())}</span></div>
+      <form id="f" novalidate>
         <div><label>الاسم</label><input name="name" required></div>
         <div><label>الموبايل</label><input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
         <div><label>المحافظة</label><input name="gov" required></div>
         <div><label>العنوان</label><input name="addr" required></div>
+        <p class="note" id="err" style="color:#a8342a;display:none"></p>
         <button class="submit" type="submit">إرسال الطلب للمحلات</button>
       </form>
       <p class="note">في النسخة الشغالة، الطلب بيوصل لكل محل على واتساب أو ماسنجر المحل كطلب، ومعاه بيانات العميل والإجمالي. المحل بيراجع ويأكد التوفر والسعر قبل ما الطلب يتم، ومفيش تعهّد بمخزون لحظي.</p>`;
     body.innerHTML = html;
     body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const l = cart.find(c=>c.i==+b.dataset.p); l.q++; count(); openCart(); });
     body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i=+b.dataset.m; const l = cart.find(c=>c.i==i); l.q--; if(l.q<=0) cart = cart.filter(c=>c.i!==i); count(); openCart(); });
-    $('#f').onsubmit = e => { e.preventDefault(); showOrder(e.target); };
+    $('#f').onsubmit = e => { e.preventDefault(); submit(e.target); };
   }
   $('#drawer').classList.add('open');
 }
 
-function showOrder(f){
+function submit(f){
+  const err = $('#err');
+  const name = f.name.value.trim(), phone = f.phone.value.trim(), gov = f.gov.value.trim(), addr = f.addr.value.trim();
+  const missing = [];
+  if(!name) missing.push('الاسم');
+  if(!phone) missing.push('الموبايل');
+  if(!gov) missing.push('المحافظة');
+  if(!addr) missing.push('العنوان');
+  err.style.display = 'block';
+  if(missing.length){ err.textContent = 'ناقص: ' + missing.join('، '); return; }
+  if(!/^01[0-9]{9}$/.test(phone)){ err.textContent = 'رقم الموبايل لازم ١١ رقم ويبدأ بـ ٠١'; return; }
+  err.style.display = 'none';
   const groups = {};
   cart.forEach(c => { const s = P[c.i].shop; (groups[s] = groups[s] || []).push(c); });
   let msg = 'طلب من مول دكان\n';
@@ -179,11 +191,11 @@ function showOrder(f){
     msg += '\n— ' + s + ' —\n';
     groups[s].forEach(c => { msg += `${P[c.i].name} × ${c.q} = ${P[c.i].price*c.q} جنيه\n`; });
   });
-  msg += `\nالإجمالي: ${total()} جنيه\nالاسم: ${f.name.value}\nالموبايل: ${f.phone.value}\n${f.gov.value} - ${f.addr.value}`;
-  msg += `\n\n(الطلب مش نهائي — برجاء تأكيد التوفر والسعر قبل التنفيذ)`;
+  msg += `\nالإجمالي: ${total()} جنيه\nالاسم: ${name}\nالموبايل: ${phone}\n${gov} - ${addr}`;
+  msg += '\n\n(الطلب مش نهائي — برجاء تأكيد التوفر والسعر قبل التنفيذ)';
   $('#cartBody').innerHTML = `<h3>كده الطلب بيتبعت للمحلات</h3>
     <p class="note">دي الرسالة اللي بتتبعت، مقسومة على كل محل. المحل بيراجعها ويأكد التوفر والسعر، وبعد تأكيده الطلب يتم.</p>
-    <div class="msg">${msg}</div>
+    <div class="msg" id="ordermsg">${msg}</div>
     <button class="submit" id="again" style="background:#b07d2b">اطلب تاني</button>`;
   $('#again').onclick = () => { cart = []; count(); openCart(); };
 }
