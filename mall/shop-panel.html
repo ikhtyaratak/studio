@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المول | مول دكان</title>
+<meta name="description" content="لوحة المول: كل محل، تقرير الكاشير بتاعه، ربط الأعمدة، والمخزون بينزل لوحده.">
+<style>
+:root{--ink:#1b1b1f;--ink2:#6b6b74;--line:#e9e6e2;--bg:#f7f4ef;--card:#fff;--gold:#b07d2b;--gold2:#f6e9d2;--navy:#16243a;--green:#1f7a4d;--red:#a8342a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+a{color:inherit;text-decoration:none}
+.demo{background:#16243a;color:#fff;text-align:center;font-size:12.5px;padding:6px 10px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hrow{max-width:1000px;margin:auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:19px}
+.brand span{color:var(--gold)}
+.back{font-size:13.5px;color:var(--gold);font-weight:700}
+.wrap{max-width:1000px;margin:auto;padding:18px 16px 50px}
+h1{font-size:24px;margin-bottom:6px}
+.sub{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--ink2);font-size:12.5px;font-weight:700}
+tr.sel{background:#fdf7ec}
+tr.click{cursor:pointer}
+tr.click:hover{background:#fbf6ee}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+.ok{background:#e7f4ec;color:var(--green)}
+.man{background:#f1eee9;color:#7a7069}
+.warn{background:#fdf0d9;color:#8a5a12}
+.shopName{font-weight:800;font-size:14.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:12.5px}
+.file{background:#fbfaf7;border:1px dashed var(--line);border-radius:12px;padding:10px;overflow:auto}
+.mapgrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:700px){.mapgrid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+select,button{font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button.go{background:var(--navy);color:#fff;border:0;font-weight:800;margin-top:14px;cursor:pointer;padding:12px 20px;border-radius:12px}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.res{margin-top:16px;display:none}
+.res.show{display:block}
+.delta{font-weight:800}
+.down{color:var(--green)}
+.zero{color:var(--red)}
+.note{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.manual{background:#fbfaf7;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+ul{margin:8px 18px 0 0;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="demo">نسخة تجريبية — الأرقام والملفات هنا أمثلة، مش بيانات حقيقية</div>
+<header><div class="hrow">
+  <div class="brand">لوحة <span>المول</span></div>
+  <a class="back" href="./">رجع للمتجر</a>
+</div></header>
+
+<div class="wrap">
+  <h1>المخزون بيتحدّث من تقرير الكاشير</h1>
+  <p class="sub">كل محل في المول عنده كاشير مختلف، وكل واحد بيطلّع تقرير بشكل مختلف. هنا بتربط أعمدة تقرير كل محل مرة واحدة، وبعدها كل تقرير بينزل خصم على مخزون المحل في المتجر لوحده. اختار محل من الجدول وجرّب.</p>
+
+  <div class="card">
+    <h2>محلات المول</h2>
+    <table id="shops"><thead><tr><th>المحل</th><th>مصدر المخزون</th><th>آخر تحديث</th><th>منتجات</th></tr></thead><tbody></tbody></table>
+    <p class="note">المحل اللي كاشيره مبيصدّرش أي ملف بيفضل يدوي: منتجاته بتتعرض، والطلب بيتبعتله ويأكده بنفسه.</p>
+  </div>
+
+  <div class="card" id="panel">
+    <h2 id="ptitle">اختار محل من الجدول فوق</h2>
+    <div id="pbody"><p class="note">هتلاقي هنا شكل تقرير الكاشير بتاع المحل، وأعمدة التقرير زي ما هي طالعة منه.</p></div>
+  </div>
+</div>
+
+<script>
+const SHOPS = [
+  { id:'shoes', name:'محل أحذية', source:'كاشير بيصدّر تقرير يومي', state:'ok', last:'اليوم 9:10 ص', products:12,
+    cols:['Item Code','Item Name','Qty Sold','Unit Price'],
+    rows:[['FC15','سليبر FC 15 بيج سايز',2,419],['FC11','شبشب فلات جرينى',1,405],['FC10','سليبر جريمي',3,405],['FC12','سليبر بلافورم جريمي',1,432]],
+    stock:{'سليبر FC 15 بيج سايز':9,'شبشب فلات جرينى':5,'سليبر جريمي':7,'سليبر بلافورم جريمي':4},
+    map:['Item Name','Qty Sold','Unit Price'] },
+  { id:'elec', name:'محل إلكترونيات', source:'كاشير بيصدّر تقرير يومي', state:'ok', last:'اليوم 9:10 ص', products:9,
+    cols:['كود الصنف','البيان','الكمية','السعر'],
+    rows:[['A-120','شاحن USB-C سريع 120 واط',2,461],['A-225','باور بانك 22.5 وات',1,974],['A-999','كابل شحن 2×1',4,275]],
+    stock:{'شاحن USB-C سريع 120 واط':6,'باور بانك 22.5 وات':3,'كابل شحن 2×1':11},
+    map:['البيان','الكمية','السعر'] },
+  { id:'kitchen', name:'محل مطبخ', source:'برنامج مبيعات صغير على الكمبيوتر', state:'ok', last:'أمس 11:40 م', products:7,
+    cols:['BARCODE','DESCRIPTION','SOLD','UNIT PRICE'],
+    rows:[['6221039','طقم حلل 5 قطع',1,1450],['6221044','صينية تقديم',2,320]],
+    stock:{'طقم حلل 5 قطع':3,'صينية تقديم':8},
+    map:['DESCRIPTION','SOLD','UNIT PRICE'] },
+  { id:'care', name:'محل عناية', source:'ملف إكسل على الكاشير', state:'warn', last:'من 3 أيام', products:5,
+    cols:['الصنف','الكمية المباعة','السعر'],
+    rows:[['سيروم فيتامين سي',1,260],['كريم مرطب',2,180]],
+    stock:{'سيروم فيتامين سي':4,'كريم مرطب':6},
+    map:['الصنف','الكمية المباعة','السعر'] },
+  { id:'watches', name:'محل ساعات', source:'كاشير مبيصدّرش ملف', state:'man', last:'—', products:4, cols:null, rows:null, stock:null, map:null },
+  { id:'kids', name:'محل ملابس أطفال', source:'كاشير مبيصدّرش ملف', state:'man', last:'—', products:3, cols:null, rows:null, stock:null, map:null }
+];
+
+const $ = s => document.querySelector(s);
+const PRISTINE = JSON.parse(JSON.stringify(SHOPS.map(s=>({id:s.id,stock:s.stock}))));
+const chipFor = s => s.state==='ok' ? '<span class="chip ok">تلقائي</span>'
+  : s.state==='warn' ? '<span class="chip warn">ملف يدوي</span>'
+  : '<span class="chip man">يدوي</span>';
+
+function drawShops(sel){
+  $('#shops tbody').innerHTML = SHOPS.map(s => `<tr class="click ${s.id===sel?'sel':''}" data-id="${s.id}">
+    <td class="shopName">${s.name}</td>
+    <td>${s.source} ${chipFor(s)}</td>
+    <td>${s.last}</td>
+    <td>${s.products}</td></tr>`).join('');
+  $('#shops tbody').querySelectorAll('tr').forEach(tr => tr.onclick = () => open(tr.dataset.id));
+}
+
+function open(id){
+  const s = SHOPS.find(x=>x.id===id); if(!s) return;
+  const snap = PRISTINE.find(x=>x.id===id);
+  if(snap && snap.stock) s.stock = JSON.parse(JSON.stringify(snap.stock));
+  drawShops(id);
+  $('#ptitle').textContent = s.name;
+  if(!s.cols){
+    $('#pbody').innerHTML = `<div class="manual">
+      <p><b>الكاشير هنا مبيصدّرش أي ملف.</b> مفيش حاجة تتقرأ، فالمحل بيفضل يدوي — ودي حالة طبيعية في مولات كتير.</p>
+      <ul>
+        <li>منتجات المحل بتتعرض في المتجر زي أي محل.</li>
+        <li>الطلب بيتبعت للمحل على واتساب أو ماسنجر، والمحل بيأكده أو يقول مش متوفرة.</li>
+        <li>لو المحل جاب كاشير بيصدّر تقرير بعدين، بنضيفه في نفس اليوم.</li>
+      </ul>
+      <p class="note">مفيش أي وعد إن المتجر عارف مخزون المحل ده لحظة بلحظة.</p>
+    </div>`;
+    return;
+  }
+  const opt = (sel, want) => s.cols.map(c => `<option value="${c}" ${c===want?'selected':''}>${c}</option>`).join('');
+  $('#pbody').innerHTML = `
+    <p class="note" style="margin-bottom:8px">ده شكل آخر تقرير طلع من الكاشير بتاع المحل، بأسماء الأعمدة زي ما هي:</p>
+    <div class="file"><table>
+      <thead><tr>${s.cols.map(c=>`<th class="mono">${c}</th>`).join('')}</tr></thead>
+      <tbody>${s.rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${i===0?'mono':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+
+    <h2 style="margin-top:18px">ربط الأعمدة — مرة واحدة لكل محل</h2>
+    <p class="note">كل كاشير بيسمّي الأعمدة بشكل. اربطها هنا، والربط بيفضل محفوظ للمحل ده.</p>
+    <div class="mapgrid">
+      <div class="field"><label>عمود اسم/كود المنتج</label><select id="mName">${opt(0,s.map[0])}</select></div>
+      <div class="field"><label>عمود الكمية المباعة</label><select id="mQty">${opt(1,s.map[1])}</select></div>
+      <div class="field"><label>عمود السعر (اختياري)</label><select id="mPrice">${opt(2,s.map[2])}</select></div>
+    </div>
+    <button class="go" id="run">استورد التقرير وخصم من المخزون</button>
+    <div class="res" id="res"></div>`;
+  $('#run').onclick = () => run(s);
+}
+
+function run(s){
+  const nameCol = $('#mName').value, qtyCol = $('#mQty').value, priceCol = $('#mPrice').value;
+  const iName = s.cols.indexOf(nameCol), iQty = s.cols.indexOf(qtyCol), iPrice = s.cols.indexOf(priceCol);
+  let lines = [], unmatched = 0, bad = 0;
+  s.rows.forEach(r => {
+    const nm = String(r[iName]).trim(), q = Number(r[iQty]);
+    if(!nm || !isFinite(q) || q<=0){ bad++; return; }
+    if(!(nm in s.stock)){ unmatched++; return; }
+    const before = s.stock[nm], after = Math.max(0, before - q);
+    s.stock[nm] = after;
+    lines.push(`<tr><td>${nm}</td><td>${before}</td><td>${q}</td><td class="delta ${after===0?'zero':'down'}">${after}${after===0?' (خلص)':''}</td></tr>`);
+  });
+  $('#res').classList.add('show');
+  $('#res').innerHTML = `<h2>نتيجة الاستيراد</h2>
+    <table><thead><tr><th>المنتج</th><th>قبل</th><th>مباع في التقرير</th><th>بعد</th></tr></thead><tbody>${lines.join('')||'<tr><td colspan="4" class="note">مفيش صفوف اتطابقت</td></tr>'}</tbody></table>
+    <p class="note">${lines.length} منتج اتحدّث مخزونه.${unmatched?` ${unmatched} صف مش موجود في المتجر — بيتساب للمراجعة اليدوية.`:''}${bad?` ${bad} صف مرفوض (كمية أو اسم غلط).`:''}</p>
+    <p class="note">التقرير ده خصم بس. لو المحل رجّع حاجة أو عدّل تقرير قديم، بيتعمل تعديل يدوي — عشان كده كل استيراد بيتسجل بتاريخه وتقريره.</p>
+    <p class="note">ولو الكاشير غيّر أسماء الأعمدة بعد تحديث، الاستيراد بيقف ويطلب منك تربط تاني من نفس الشاشة، مش بيخمّن.</p>`;
+}
+
+drawShops(null);
+</script>
+</body>
+</html>
