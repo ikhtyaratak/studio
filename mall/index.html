@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مول دكان | كل محلات المول في متجر واحد</title>
+<meta name="description" content="عينة مول كامل: كل محل بمنتجاته، سلة واحدة، والطلب بيوصل لكل محل لوحده.">
+<style>
+:root{--ink:#1b1b1f;--ink2:#6b6b74;--line:#e9e6e2;--bg:#f7f4ef;--card:#fff;--gold:#b07d2b;--gold2:#f6e9d2;--navy:#16243a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.demo{background:#16243a;color:#fff;text-align:center;font-size:12.5px;padding:6px 10px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hrow{max-width:1000px;margin:auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:19px}
+.brand span{color:var(--gold)}
+.cartbtn{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.hero{background:linear-gradient(180deg,#16243a,#22344f);color:#fff;padding:34px 0 30px;text-align:center}
+.hero h1{font-size:28px;line-height:1.35}
+.hero p{color:#cfd6e2;margin-top:10px;font-size:15px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;font-size:12.5px;margin-top:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+h2.sec{font-size:20px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:30px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pcard img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.pbody{padding:10px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shopTag{font-size:11.5px;color:var(--gold);font-weight:700}
+.pname{font-size:14px;line-height:1.5;min-height:42px}
+.pprice{font-weight:800;font-size:16px;margin-top:auto}
+.pprice small{font-weight:600;font-size:12px;color:var(--ink2)}
+.add{background:var(--gold2);color:#7a5518;border:0;border-radius:10px;padding:9px;font-weight:800;font-size:13.5px;cursor:pointer;margin-top:6px}
+.add:active{transform:scale(.99)}
+.drawer{position:fixed;inset:0;background:rgba(15,15,20,.45);display:none;z-index:50}
+.drawer.open{display:block}
+.panel{position:absolute;inset-inline:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;max-height:88vh;overflow:auto;padding:18px 16px 26px;max-width:640px;margin:auto}
+.panel h3{font-size:19px;margin-bottom:4px}
+.close{position:absolute;inset-inline-start:14px;top:12px;background:#f1eee9;border:0;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+.shopGroup{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.shopGroup .gh{font-weight:800;font-size:14.5px;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.li:last-child{border:0}
+.li img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.li .nm{flex:1}
+.li .pr{font-weight:700;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+form{margin-top:14px;display:grid;gap:10px}
+label{font-size:13px;font-weight:700;color:var(--ink2)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff}
+.submit{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
+.note{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.msg{white-space:pre-wrap;background:#f7f4ef;border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.9;margin-top:10px}
+footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:24px 16px 40px}
+.empty{color:var(--ink2);font-size:14px;padding:20px 0}
+</style>
+</head>
+<body>
+<div class="demo">نسخة تجريبية — دي عينة مول كامل، مش متجر شغال بيتقبل طلبات حقيقية</div>
+<header><div class="hrow">
+  <div class="brand">مول <span>دكان</span></div>
+  <button class="cartbtn" id="openCart">السلة (<span id="cnt">0</span>)</button>
+</div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>كل محلات المول في متجر واحد</h1>
+    <p>العميل يطلب من أي محل، والسلة واحدة، وكل محل بيستلم طلبه لوحده.</p>
+    <div class="badge">6 محلات · 36 منتج في العينة</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <h2 class="sec" id="secTitle">كل المنتجات</h2>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="panel" id="panel">
+    <button class="close" id="closeCart">×</button>
+    <div id="cartBody"></div>
+  </div>
+</div>
+
+<footer>مول دكان · عينة من استوديو دكان · الدفع عند الاستلام</footer>
+
+<script>
+const P = [{"shop": "أحذية", "name": "سليبر FC 15 بيج سايز", "price": 419, "img": "https://ikhtyaratak.github.io/img/9348/c.jpg"}, {"shop": "أحذية", "name": "سليبر FC 05 بيج سايز", "price": 430, "img": "https://ikhtyaratak.github.io/img/9349/c.jpg"}, {"shop": "أحذية", "name": "سليبر بابلز إيفا يونيسكس", "price": 567, "img": "https://ikhtyaratak.github.io/img/2974/5.jpg"}, {"shop": "أحذية", "name": "شبشب فلاب حريمي FC 11", "price": 405, "img": "https://ikhtyaratak.github.io/img/3021/c.jpg"}, {"shop": "أحذية", "name": "سليبر بلاتفورم حريمي FC 12", "price": 432, "img": "https://ikhtyaratak.github.io/img/3022/c.jpg"}, {"shop": "أحذية", "name": "سليبر حريمي FC 10", "price": 405, "img": "https://ikhtyaratak.github.io/img/3025/c.jpg"}, {"shop": "إلكترونيات", "name": "شاحن USB-C سريع 120 واط", "price": 461, "img": "https://ikhtyaratak.github.io/img/14279/c.jpg"}, {"shop": "إلكترونيات", "name": "سبيكر بلوتوث", "price": 620, "img": "https://ikhtyaratak.github.io/img/12132/2.jpg"}, {"shop": "إلكترونيات", "name": "كابل الشحن الذكي 2×1", "price": 275, "img": "https://ikhtyaratak.github.io/img/6114/c.jpg"}, {"shop": "إلكترونيات", "name": "باور بانك 22.5 وات", "price": 974, "img": "https://ikhtyaratak.github.io/img/16653/2.jpg"}, {"shop": "إلكترونيات", "name": "سماعة بلوتوث بشكل طبل", "price": 700, "img": "https://ikhtyaratak.github.io/img/15826/c.jpg"}, {"shop": "إلكترونيات", "name": "محول شاحن ذكي مع حامل موبايل", "price": 600, "img": "https://ikhtyaratak.github.io/img/21388/c.jpg"}, {"shop": "مطبخ", "name": "سلة معدنية", "price": 405, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/0078d37f-2111-4bfe-b9fe-58200a3fa06c/image-1745496903230-276.jpg"}, {"shop": "مطبخ", "name": "ملعقة نودلز خشب", "price": 202, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1755944339833-3wxyxgnro.jpg"}, {"shop": "مطبخ", "name": "طقم زجاج حراري 12 قطعة (6 أكواب و6 أطباق)", "price": 1079, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1753822290782-fuqdhd6if.jpg"}, {"shop": "مطبخ", "name": "طقم أدوات تقديم السلطة خشب", "price": 461, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/132a33c7-05f4-4c70-b81f-e2700bd737d6/image-1745809938606-877.jpg"}, {"shop": "مطبخ", "name": "طقم توابل تركي بلاستيك بالحامل – 8 قطع", "price": 320, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1794073283255-dfae2tprr.webp"}, {"shop": "مطبخ", "name": "ملعقة بلاستيكية صغيرة تستخدم لمرة واحدة - 100 قطعة", "price": 62, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1784108336157-3moogx000.webp"}, {"shop": "عناية", "name": "ماكينة حلاقة فرعوني T99", "price": 320, "img": "https://ikhtyaratak.github.io/img/9382/c.jpg"}, {"shop": "عناية", "name": "شامبو وبلسم Karseel", "price": 387, "img": "https://ikhtyaratak.github.io/img/10793/c.jpg"}, {"shop": "عناية", "name": "شامبو ياباني لإصلاح الشعر التالف", "price": 311, "img": "https://ikhtyaratak.github.io/img/13338/c.jpg"}, {"shop": "عناية", "name": "شامبو وبلسم روزماري", "price": 430, "img": "https://ikhtyaratak.github.io/img/9837/1.jpg"}, {"shop": "عناية", "name": "حمام كريم روزماري", "price": 310, "img": "https://ikhtyaratak.github.io/img/10637/2.jpg"}, {"shop": "عناية", "name": "ماسك شد الوجه والرقبة", "price": 354, "img": "https://ikhtyaratak.github.io/img/4187/c.jpg"}, {"shop": "ساعات", "name": "ساعة رجالي ستانلس بتاريخ", "price": 600, "img": "https://ikhtyaratak.github.io/img/9166/c.jpg"}, {"shop": "ساعات", "name": "ساعة سكيمي كرونوغراف للرجال من أفضل العلامات التجارية الفا", "price": 945, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/8baae539-18e1-46c5-bea0-b6341e8296db/image-1745671008858-756.jpg"}, {"shop": "ساعات", "name": "ساعة سكيمي الرياضية الخارجية للرجال بمينا كبير وعصرية وبسي", "price": 945, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/97249a03-33a8-44b6-b99d-f0b2d73c0907/image-1745812700472-533.jpg"}, {"shop": "ساعات", "name": "ساعة سمايل رجالي أنالوج بسوار ستانلس ستيل 45 مم – أزرق S91", "price": 1641, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/a32af436-3bb6-4b5b-a562-1a1358ba4947/image-1745679449391-579.jpg"}, {"shop": "ساعات", "name": "ساعة داش أكشن رجالي أنالوج دائرية – 44 مم فضي", "price": 3543, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/e87197ff-347e-4b5d-8f14-9b55b182ee97/image-1745809953029-990.jpg"}, {"shop": "ساعات", "name": "ساعة دانييل كلاين رجالي كرونوغراف بسوار جلد بني 46 مم", "price": 6117, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/081d4a26-1173-49b7-96d3-d28111697454/image-1745816090579-476.jpg"}, {"shop": "ملابس أطفال", "name": "بنطلون يوغا أسود للبنات بخصر مرتفع", "price": 1013, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1753802638830-sabmlfg36.jpg"}, {"shop": "ملابس أطفال", "name": "تيشيرت بادل أبيض بنصف كم للبنات قماش مريح", "price": 540, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/07043774-070e-4819-b199-1deedbfc2ba5/image-1745670564849-412.jpg"}, {"shop": "ملابس أطفال", "name": "تيشيرت كرة سلة برتقالي للبنات تصميم مريح بأكمام مقطوعة", "price": 473, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/1754820784487-c7m0iggz7.webp"}, {"shop": "ملابس أطفال", "name": "تيشيرت بولو أبيض", "price": 540, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/0b246e99-0483-4e66-8bc0-bd3bdf2a6cf2/image-1745505497242-86.jpg"}, {"shop": "ملابس أطفال", "name": "شورت رياضي برتقالي للبنات تصميم مريح وأنيق", "price": 540, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/0eae266b-dd8c-48dc-8b77-07f12d48dd5e/image-1745671227748-63.jpg"}, {"shop": "ملابس أطفال", "name": "فستان رياضي أبيض للبنات مع تنورة سوداء قابل للتهوية", "price": 1890, "img": "https://pub-92219d59665b4f028ad72016db7f37b8.r2.dev/products-images/0feae309-a1e6-4653-a5c6-f2f3a47b8e13/image-1745493142741-683.jpg"}];
+const SHOPS = ["أحذية", "إلكترونيات", "مطبخ", "عناية", "ساعات", "ملابس أطفال"];
+let filter = 'الكل';
+let cart = [];
+
+const fmt = n => n.toLocaleString('ar-EG') + ' جنيه';
+const $ = s => document.querySelector(s);
+
+function chips(){
+  const box = $('#chips');
+  box.innerHTML = ['الكل', ...SHOPS].map(s => `<button class="chip ${s===filter?'on':''}" data-s="${s}">${s}</button>`).join('');
+  box.querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.s; chips(); render(); });
+}
+
+function render(){
+  const list = P.filter(p => filter==='الكل' || p.shop===filter);
+  $('#secTitle').textContent = filter==='الكل' ? 'كل المنتجات' : filter;
+  $('#grid').innerHTML = list.map((p,i) => `
+    <div class="pcard">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="pbody">
+        <div class="shopTag">${p.shop}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pprice">${fmt(p.price)}</div>
+        <button class="add" data-i="${P.indexOf(p)}">أضف للسلة</button>
+      </div>
+    </div>`).join('');
+  $('#grid').querySelectorAll('.add').forEach(b => b.onclick = () => add(+b.dataset.i));
+}
+
+function add(i){
+  const p = P[i];
+  const line = cart.find(c => c.i === i);
+  if(line) line.q++; else cart.push({i, q:1});
+  count(); openCart();
+}
+
+function count(){
+  $('#cnt').textContent = cart.reduce((s,c)=>s+c.q,0);
+}
+
+function total(){ return cart.reduce((s,c)=>s+P[c.i].price*c.q,0); }
+
+function openCart(){
+  const body = $('#cartBody');
+  if(!cart.length){
+    body.innerHTML = `<h3>السلة فاضية</h3><p class="note">اختار منتج من أي محل، وهتلاقي الطلب مقسوم على المحلات هنا.</p>`;
+  } else {
+    const groups = {};
+    cart.forEach(c => { const s = P[c.i].shop; (groups[s] = groups[s] || []).push(c); });
+    let html = `<h3>سلة المول</h3><p class="note">الطلب الواحد بيتقسم على المحلات، وكل محل بيشوف اللي يخصه.</p>`;
+    Object.keys(groups).forEach(s => {
+      const items = groups[s];
+      const sub = items.reduce((x,c)=>x+P[c.i].price*c.q,0);
+      html += `<div class="shopGroup"><div class="gh"><span>${s}</span><span>${fmt(sub)}</span></div>` +
+        items.map(c => `<div class="li"><img src="${P[c.i].img}" alt=""><div class="nm">${P[c.i].name}<br><small>${fmt(P[c.i].price)}</small></div>
+          <div class="qty"><button data-m="${c.i}">−</button><span>${c.q}</span><button data-p="${c.i}">+</button></div></div>`).join('') +
+        `</div>`;
+    });
+    html += `<div class="tot"><span>الإجمالي</span><span>${fmt(total())}</span></div>
+      <form id="f">
+        <div><label>الاسم</label><input name="name" required></div>
+        <div><label>الموبايل</label><input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+        <div><label>المحافظة</label><input name="gov" required></div>
+        <div><label>العنوان</label><input name="addr" required></div>
+        <button class="submit" type="submit">تأكيد الطلب</button>
+      </form>
+      <p class="note">في النسخة الشغالة، الطلب بيوصل لكل محل على واتساب أو ماسنجر المحل، ومعاه بيانات العميل والإجمالي.</p>`;
+    body.innerHTML = html;
+    body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const l = cart.find(c=>c.i==+b.dataset.p); l.q++; count(); openCart(); });
+    body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i=+b.dataset.m; const l = cart.find(c=>c.i==i); l.q--; if(l.q<=0) cart = cart.filter(c=>c.i!==i); count(); openCart(); });
+    $('#f').onsubmit = e => { e.preventDefault(); showOrder(e.target); };
+  }
+  $('#drawer').classList.add('open');
+}
+
+function showOrder(f){
+  const groups = {};
+  cart.forEach(c => { const s = P[c.i].shop; (groups[s] = groups[s] || []).push(c); });
+  let msg = 'طلب من مول دكان\n';
+  Object.keys(groups).forEach(s => {
+    msg += '\n— ' + s + ' —\n';
+    groups[s].forEach(c => { msg += `${P[c.i].name} × ${c.q} = ${P[c.i].price*c.q} جنيه\n`; });
+  });
+  msg += `\nالإجمالي: ${total()} جنيه\nالاسم: ${f.name.value}\nالموبايل: ${f.phone.value}\n${f.gov.value} - ${f.addr.value}`;
+  $('#cartBody').innerHTML = `<h3>كده الطلب بيوصل للمحلات</h3>
+    <p class="note">دي الرسالة اللي بتتبعت، مقسومة على كل محل:</p>
+    <div class="msg">${msg}</div>
+    <button class="submit" id="again" style="background:#b07d2b">اطلب تاني</button>`;
+  $('#again').onclick = () => { cart = []; count(); openCart(); };
+}
+
+$('#openCart').onclick = openCart;
+$('#closeCart').onclick = () => $('#drawer').classList.remove('open');
+$('#drawer').onclick = e => { if(e.target.id==='drawer') $('#drawer').classList.remove('open'); };
+
+chips(); render(); count();
+</script>
+</body>
+</html>
