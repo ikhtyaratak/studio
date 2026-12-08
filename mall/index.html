@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مول دكان | كل محلات المول في متجر واحد</title>
-<meta name="description" content="عينة مول كامل: كل محل بمنتجاته، سلة واحدة، والطلب بيوصل لكل محل لوحده.">
+<meta name="description" content="عينة مول كامل: كل محل بمنتجاته، سلة واحدة، والطلب بيتبعت لكل محل لوحده والمحل بيأكده.">
 <style>
 :root{--ink:#1b1b1f;--ink2:#6b6b74;--line:#e9e6e2;--bg:#f7f4ef;--card:#fff;--gold:#b07d2b;--gold2:#f6e9d2;--navy:#16243a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,8 +73,8 @@ footer{text-align:center;color:var(--ink2);font-size:12.5px;padding:24px 16px 40
 <div class="hero">
   <div class="wrap">
     <h1>كل محلات المول في متجر واحد</h1>
-    <p>العميل يطلب من أي محل، والسلة واحدة، وكل محل بيستلم طلبه لوحده.</p>
-    <div class="badge">6 محلات · 36 منتج في العينة</div>
+    <p>العميل يطلب من أي محل، والسلة واحدة، وكل محل بيستلم طلبه لوحده ويأكده قبل ما يتم.</p>
+    <div class="badge">6 محلات · 36 منتج في العينة · الطلب بيتأكد من المحل</div>
   </div>
 </div>
 
@@ -159,9 +159,9 @@ function openCart(){
         <div><label>الموبايل</label><input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
         <div><label>المحافظة</label><input name="gov" required></div>
         <div><label>العنوان</label><input name="addr" required></div>
-        <button class="submit" type="submit">تأكيد الطلب</button>
+        <button class="submit" type="submit">إرسال الطلب للمحلات</button>
       </form>
-      <p class="note">في النسخة الشغالة، الطلب بيوصل لكل محل على واتساب أو ماسنجر المحل، ومعاه بيانات العميل والإجمالي.</p>`;
+      <p class="note">في النسخة الشغالة، الطلب بيوصل لكل محل على واتساب أو ماسنجر المحل كطلب، ومعاه بيانات العميل والإجمالي. المحل بيراجع ويأكد التوفر والسعر قبل ما الطلب يتم، ومفيش تعهّد بمخزون لحظي.</p>`;
     body.innerHTML = html;
     body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const l = cart.find(c=>c.i==+b.dataset.p); l.q++; count(); openCart(); });
     body.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const i=+b.dataset.m; const l = cart.find(c=>c.i==i); l.q--; if(l.q<=0) cart = cart.filter(c=>c.i!==i); count(); openCart(); });
@@ -179,8 +179,9 @@ function showOrder(f){
     groups[s].forEach(c => { msg += `${P[c.i].name} × ${c.q} = ${P[c.i].price*c.q} جنيه\n`; });
   });
   msg += `\nالإجمالي: ${total()} جنيه\nالاسم: ${f.name.value}\nالموبايل: ${f.phone.value}\n${f.gov.value} - ${f.addr.value}`;
-  $('#cartBody').innerHTML = `<h3>كده الطلب بيوصل للمحلات</h3>
-    <p class="note">دي الرسالة اللي بتتبعت، مقسومة على كل محل:</p>
+  msg += `\n\n(الطلب مش نهائي — برجاء تأكيد التوفر والسعر قبل التنفيذ)`;
+  $('#cartBody').innerHTML = `<h3>كده الطلب بيتبعت للمحلات</h3>
+    <p class="note">دي الرسالة اللي بتتبعت، مقسومة على كل محل. المحل بيراجعها ويأكد التوفر والسعر، وبعد تأكيده الطلب يتم.</p>
     <div class="msg">${msg}</div>
     <button class="submit" id="again" style="background:#b07d2b">اطلب تاني</button>`;
   $('#again').onclick = () => { cart = []; count(); openCart(); };
