@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل المتجر بتاعك | استوديو دكان</title>
+<meta name="description" content="خطوات استقبال الطلب، إرساله للمورد، متابعة الشحنة، والردود الجاهزة.">
+<style>
+:root{--ink:#211c1a;--ink2:#6b625d;--line:#e8e0d8;--bg:#faf6f1;--card:#fff;--gold:#b07d2b;--gold2:#f4e6cf;--green:#1f7a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+img{max-width:100%;display:block;border-radius:14px}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 0}
+.brand{font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.2px}
+.brand span{color:var(--gold)}
+.hero{padding:34px 0 10px;text-align:center}
+.hero h1{font-size:34px;line-height:1.35;letter-spacing:-.5px}
+.hero p{color:var(--ink2);margin-top:14px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.tag{background:var(--gold2);color:#7a5518;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.cta{display:inline-block;background:var(--gold);color:#fff;font-weight:800;padding:14px 30px;border-radius:999px;margin-top:22px;font-size:17px}
+.cta.alt{background:#fff;color:var(--gold);border:2px solid var(--gold)}
+section{padding:30px 0}
+h2{font-size:24px;margin-bottom:6px;letter-spacing:-.3px}
+.lead{color:var(--ink2);margin-bottom:18px;font-size:16px}
+.shots{display:grid;gap:14px;margin-top:18px}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+figcaption{color:var(--ink2);font-size:13px;padding:8px 4px 2px}
+ul{list-style:none}
+li.tick{position:relative;padding-right:30px;margin-bottom:12px}
+li.tick:before{content:"✓";position:absolute;right:0;top:0;color:var(--green);font-weight:800}
+li.x{position:relative;padding-right:30px;margin-bottom:12px;color:var(--ink2)}
+li.x:before{content:"—";position:absolute;right:0;top:0;color:#b9a99a;font-weight:800}
+.cards{display:grid;gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.best{border:2px solid var(--gold);position:relative}
+.card h3{font-size:19px;margin-bottom:4px}
+.card .price{font-size:24px;font-weight:800;color:var(--gold);margin:8px 0}
+.card .price small{font-size:14px;font-weight:600;color:var(--ink2)}
+.card p{color:var(--ink2);font-size:15px}
+.badge{position:absolute;top:-12px;left:14px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}
+.row b{color:var(--gold);white-space:nowrap}
+.steps{counter-reset:s;margin-top:8px}
+.step{position:relative;padding-right:44px;margin-bottom:16px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;right:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--gold2);color:#7a5518;font-weight:800;display:grid;place-items:center;font-size:15px}
+.samples a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.samples a b{display:block;color:var(--ink)}
+.samples a span{color:var(--ink2);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--ink2);font-size:15px;margin-top:8px}
+.final{background:var(--ink);color:#fff;border-radius:20px;padding:30px 20px;text-align:center;margin:26px 0}
+.final h2{color:#fff}
+.final p{color:#d8cfc7;margin:8px 0 18px;font-size:16px}
+.final .cta{background:#fff;color:var(--ink)}
+footer{padding:26px 0 40px;text-align:center;color:var(--ink2);font-size:13px}
+footer a{color:var(--ink2);text-decoration:underline}
+@media(min-width:700px){.hero h1{font-size:44px}.shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+
+<header><div class="wrap"><div class="brand">استوديو <span>دكان</span></div></div></header>
+<main>
+<div class="wrap hero">
+  <h1>دليل المتجر بتاعك</h1>
+  <p>ده اللي بتعمله بعد ما المتجر يفتح: تستقبل الطلب، تبعته للمورد، تتابع الشحنة، وتتعامل مع المرتجع. اقرأه مرة قبل أول طلب.</p>
+</div>
+
+<section class="wrap">
+  <h2>أول ما يوصلك طلب</h2>
+  <div class="steps">
+    <div class="step">الطلب بيوصلك رسالة فيها المنتج والمقاس والكمية والإجمالي، واسم العميل ورقمه ومحافظته.</div>
+    <div class="step">كلم العميل أو ابعتله رسالة تأكيد، واتأكد من المقاس واللون والعنوان قبل أي حاجة.</div>
+    <div class="step">سجل الطلب في شيت أو دفتر: التاريخ، المنتج، السعر، رقم العميل، وحالة الطلب.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>تبعته للمورد</h2>
+  <div class="steps">
+    <div class="step">ادخل حسابك عند المورد واطلب نفس المنتج بنفس المقاس واللون.</div>
+    <div class="step">اكتب اسم العميل ورقمه وعنوانه بالتفصيل، واختار الدفع عند الاستلام.</div>
+    <div class="step">المورد بيشحن ويحصّل من العميل، وإنت بتاخد الفرق بين سعره وسعرك.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>المتابعة</h2>
+  <ul>
+    <li class="tick">خد رقم الشحنة من المورد وتابعه، ولو اتأخر كلم المورد قبل ما تكلم العميل.</li>
+    <li class="tick">لو العميل سأل، رد من الردود الجاهزة تحت، ومتسيبش رسالة من غير رد يوم كامل.</li>
+    <li class="tick">الطلب اللي العميل رفضه بيرجع للمورد، والشحن بيتحسب على شروط المورد.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>المرتجع والاستبدال</h2>
+  <ul>
+    <li class="tick">لو المنتج وصل غلط أو فيه عيب، المورد بيستبدله على حسابه، وابعتله صورة.</li>
+    <li class="tick">لو العميل غيّر رأيه، الاستبدال حسب شروط المورد، والشحن على العميل في الغالب.</li>
+    <li class="tick">قول للعميل الشروط قبل ما يدفع، مش بعد ما يستلم.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>ردود جاهزة</h2>
+  <p class="lead">انسخها زي ما هي، وبدّل اللي بين الأقواس.</p>
+  <div class="rows">
+    <div class="row"><span><b style="color:var(--ink)">تأكيد الطلب</b><br>أهلاً [الاسم]، وصلنا طلبك: [المنتج] مقاس [المقاس]. العنوان: [العنوان]. نأكد ونبعته؟</span></div>
+    <div class="row"><span><b style="color:var(--ink)">طريقة الدفع</b><br>الدفع عند الاستلام، بتدفع للمندوب لما يوصلك، ومفيش دفع أونلاين.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">مدة التوصيل</b><br>التوصيل بياخد من 3 لـ5 أيام عمل حسب المحافظة.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">المقاس</b><br>المقاسات مكتوبة في صفحة المنتج بالسنتيمتر. لو بين مقاسين، خد الأكبر.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">خلص من المورد</b><br>للأسف المنتج ده خلص من عند المورد. عندنا [بديل] بنفس السعر، تحبه؟</span></div>
+    <div class="row"><span><b style="color:var(--ink)">عيب أو غلط</b><br>ابعتلنا صورة للمنتج، وهنستبدله على حسابنا.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">استبدال</b><br>الاستبدال متاح خلال [عدد] يوم، والمنتج لازم يكون مغلف زي ما وصل. الشحن على العميل إلا لو الغلط مننا.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">عميل متردد</b><br>تحب نأكد الطلب دلوقتي ولا تحجزه لبكرة؟</span></div>
+    <div class="row"><span><b style="color:var(--ink)">بعد الطلب</b><br>شكراً [الاسم]، طلبك اتسجل ورقمه [رقم]. هنتواصل معاك قبل الشحن.</span></div>
+    <div class="row"><span><b style="color:var(--ink)">شكوى</b><br>وصلتنا شكوتك، بتابعها مع المورد وهرد عليك في نفس اليوم.</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>الـ30 بوست</h2>
+  <ul>
+    <li class="tick">12 بوست منتجات: صورة المنتج وسعره وفايدة واحدة.</li>
+    <li class="tick">6 بوستات عروض: خصم أو كمية محدودة أو آخر قطعة.</li>
+    <li class="tick">4 بوستات أسئلة: سؤال بيسأله العميل وإجابته، زي المقاسات وطريقة الدفع.</li>
+    <li class="tick">4 بوستات كواليس: الشحن، التغليف، منتجات جديدة وصلت.</li>
+    <li class="tick">4 بوستات مناسبات: رمضان، العيد، المدارس، الشتا.</li>
+    <li class="tick">انشر واحد كل يوم في نفس الميعاد، وابدأ بالمنتجات اللي عليها خصم.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>تعديل المتجر بعدين</h2>
+  <p class="lead">أول 7 أيام بعد التسليم إصلاحات مجانية. بعد كده، أي منتج تشيله أو تضيفه بتبعتلنا قايمته، أو بنعلمك تغيّره بنفسك.</p>
+</section>
+
+<div class="wrap">
+  <div class="final">
+    <h2>محتاج حاجة؟</h2>
+    <p>ابعت لنا على ماسنجر صفحة استوديو دكان وهنرد عليك.</p>
+    <a class="cta" href="https://m.me/61596952562938">كلمنا على ماسنجر</a>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">استوديو دكان · <a href="https://www.facebook.com/people/61596952562938/">صفحتنا على فيسبوك</a><br>الأسعار والمنتجات بتيجي من كتالوج المورد وبتتغير، فاتأكد من السعر قبل ما تأكد أي طلب.</div></footer>
+</body>
+</html>
